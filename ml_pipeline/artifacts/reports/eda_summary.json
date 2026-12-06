@@ -1,0 +1,154 @@
+{
+  "dataset_name": "UCI Steel Industry Energy Consumption (ID: 851)",
+  "total_rows": 35040,
+  "total_raw_columns": 11,
+  "date_range": {
+    "start": "2018-01-01 00:00:00",
+    "end": "2018-12-31 23:45:00"
+  },
+  "data_quality": {
+    "total_missing_values": 0,
+    "missing_by_column": {
+      "date": 0,
+      "Usage_kWh": 0,
+      "Lagging_Current_Reactive.Power_kVarh": 0,
+      "Leading_Current_Reactive_Power_kVarh": 0,
+      "CO2(tCO2)": 0,
+      "Lagging_Current_Power_Factor": 0,
+      "Leading_Current_Power_Factor": 0,
+      "NSM": 0,
+      "WeekStatus": 0,
+      "Day_of_week": 0,
+      "Load_Type": 0
+    },
+    "duplicate_rows": 0,
+    "duplicate_timestamps": 0
+  },
+  "chronological_split": {
+    "train_ratio": 0.8,
+    "train_rows": 28032,
+    "train_start": "2018-01-01 00:00:00",
+    "train_end": "2018-10-19 23:45:00",
+    "test_rows": 7008,
+    "test_start": "2018-10-20 00:00:00",
+    "test_end": "2018-12-31 23:45:00"
+  },
+  "leakage_audit": {
+    "leakage_checked": true,
+    "dropped_columns": [
+      "CO2(tCO2)"
+    ],
+    "pearson_r_co2_vs_usage": 0.98818,
+    "empirical_co2_per_kwh_ols_ton": 0.000421,
+    "empirical_co2_per_kwh_mean_ton": 0.000462,
+    "empirical_co2_per_kwh_median_ton": 0.000461,
+    "justification": "CO2(tCO2) exhibits near-perfect linear correlation (r = 0.9882) with Usage_kWh because emissions are deterministically derived from energy consumption (~0.00046 tCO2/kWh, rounded to 2 decimals). Retaining it as an input predictor constitutes target leakage."
+  },
+  "descriptive_statistics": {
+    "Usage_kWh": {
+      "mean": 27.3869,
+      "std": 33.4444,
+      "min": 0.0,
+      "q25": 3.2,
+      "median": 4.57,
+      "q75": 51.2375,
+      "max": 157.18,
+      "skewness": 1.1974
+    },
+    "Lagging_Current_Reactive.Power_kVarh": {
+      "mean": 13.0354,
+      "std": 16.306,
+      "min": 0.0,
+      "q25": 2.3,
+      "median": 5.0,
+      "q75": 22.64,
+      "max": 96.91,
+      "skewness": 1.4379
+    },
+    "Leading_Current_Reactive_Power_kVarh": {
+      "mean": 3.8709,
+      "std": 7.4245,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 2.09,
+      "max": 27.76,
+      "skewness": 1.7343
+    },
+    "Lagging_Current_Power_Factor": {
+      "mean": 80.5781,
+      "std": 18.9213,
+      "min": 0.0,
+      "q25": 63.32,
+      "median": 87.96,
+      "q75": 99.0225,
+      "max": 100.0,
+      "skewness": -0.6061
+    },
+    "Leading_Current_Power_Factor": {
+      "mean": 84.3679,
+      "std": 30.4565,
+      "min": 0.0,
+      "q25": 99.7,
+      "median": 100.0,
+      "q75": 100.0,
+      "max": 100.0,
+      "skewness": -1.512
+    },
+    "NSM": {
+      "mean": 42750.0,
+      "std": 24940.5343,
+      "min": 0.0,
+      "q25": 21375.0,
+      "median": 42750.0,
+      "q75": 64125.0,
+      "max": 85500.0,
+      "skewness": 0.0
+    },
+    "CO2(tCO2)": {
+      "mean": 0.0115,
+      "std": 0.0162,
+      "min": 0.0,
+      "q25": 0.0,
+      "median": 0.0,
+      "q75": 0.02,
+      "max": 0.07,
+      "skewness": 1.1494
+    }
+  },
+  "load_type_summary": {
+    "Light_Load": {
+      "count": 18072,
+      "percentage": 51.58,
+      "mean_kwh": 8.6262,
+      "median_kwh": 3.31,
+      "max_kwh": 140.29
+    },
+    "Maximum_Load": {
+      "count": 7272,
+      "percentage": 20.75,
+      "mean_kwh": 59.2653,
+      "median_kwh": 56.63,
+      "max_kwh": 151.67
+    },
+    "Medium_Load": {
+      "count": 9696,
+      "percentage": 27.67,
+      "mean_kwh": 38.4454,
+      "median_kwh": 34.435,
+      "max_kwh": 157.18
+    }
+  },
+  "week_status_summary": {
+    "Weekday": {
+      "count": 25056,
+      "percentage": 71.51,
+      "mean_kwh": 33.6247
+    },
+    "Weekend": {
+      "count": 9984,
+      "percentage": 28.49,
+      "mean_kwh": 11.7323
+    }
+  }
+}
