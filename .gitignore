@@ -1,0 +1,41 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node.js / Next.js
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Large raw datasets (keep README and small processed samples tracked as needed)
+data/raw/*.csv
+data/raw/*.zip
+data/processed/*.parquet
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
