@@ -1,0 +1,63 @@
+{
+  "all_passed": true,
+  "tests_run": 8,
+  "model_startup_sec": 1.92,
+  "results": [
+    {
+      "id": "TC-01",
+      "endpoint": "GET /health",
+      "expected": "200 OK + model aktif + anti-leakage verified",
+      "status": "PASS",
+      "detail": "RandomForest__S1_Baseline (startup 1.92s)"
+    },
+    {
+      "id": "TC-02",
+      "endpoint": "GET /api/v1/research/summary",
+      "expected": "EDA 35.040 baris + 3 preset operasional",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-03",
+      "endpoint": "GET /api/v1/research/comparison",
+      "expected": "12 konfigurasi model + Wilcoxon + 192 holdout pts",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-04",
+      "endpoint": "GET /api/v1/research/figures & PNG",
+      "expected": "10 grafik 300 DPI + proteksi path traversal",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-05",
+      "endpoint": "POST /api/v1/predict/single",
+      "expected": "Prediksi kWh + biaya + CO2 + SHAP lokal < 100 ms",
+      "status": "PASS",
+      "predicted_kwh": 42.2604,
+      "median_latency_ms": 52.54,
+      "meets_nfr_100ms": true
+    },
+    {
+      "id": "TC-06",
+      "endpoint": "POST /api/v1/predict/single (PF=150%)",
+      "expected": "422 ValidationError (batas fisik 0-100%)",
+      "status": "PASS"
+    },
+    {
+      "id": "TC-07",
+      "endpoint": "POST /api/v1/predict/batch (96 baris)",
+      "expected": "96 prediksi + ringkasan biaya, CO2, & CSV export",
+      "status": "PASS",
+      "total_kwh": 351.37,
+      "batch_inference_ms": 43.95
+    },
+    {
+      "id": "TC-08",
+      "endpoint": "POST /api/v1/simulate/what-if",
+      "expected": "Simulasi penghematan kWh, Rp/tahun, & CO2/tahun",
+      "status": "PASS",
+      "savings_pct": 18.56,
+      "annualized_savings_idr": 89912038.99
+    }
+  ]
+}
