@@ -29,10 +29,13 @@ yarn-debug.log*
 .env.local
 .env.*.local
 
-# Large raw datasets (keep README and small processed samples tracked as needed)
+# Large raw datasets & serialized model binaries (reproducible via uv run)
 data/raw/*.csv
 data/raw/*.zip
 data/processed/*.parquet
+ml_pipeline/artifacts/models/*.joblib
+ml_pipeline/artifacts/models/*.npz
+ml_pipeline/artifacts/reports/*.parquet
 
 # OS & Editor
 .DS_Store

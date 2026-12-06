@@ -1,0 +1,13 @@
+model_id,algorithm,scenario,feature_count_raw,cv_rmse_mean,cv_rmse_std,cv_r2_mean,rmse,mae,mape_pct,smape_pct,r2,train_time_sec,tune_time_sec,inference_latency_single_ms,inference_latency_batch_ms,model_size_mb
+RandomForest__S1_Baseline,RandomForest,S1_Baseline,8,1.2673,0.5178,0.998301,0.6387,0.2434,2.5729,2.4197,0.999586,3.019,0.0,77.387,116.7,56.221
+MLP__S2_Optimized,MLP,S2_Optimized,18,1.0878,0.3513,0.998792,0.6794,0.4263,5.9002,5.4758,0.999531,3.945,113.275,7.333,21.94,0.168
+RandomForest__S2_Optimized,RandomForest,S2_Optimized,18,1.3611,0.7243,0.997885,0.758,0.2381,1.906,1.996,0.999416,5.661,61.759,74.855,155.35,41.99
+LightGBM__S2_Optimized,LightGBM,S2_Optimized,18,1.1483,0.404,0.998644,0.8592,0.3907,4.153,4.8002,0.99925,1.242,37.185,15.152,85.49,0.715
+CatBoost__S2_Optimized,CatBoost,S2_Optimized,18,1.3385,0.3592,0.998214,0.9154,0.5041,5.0928,5.0323,0.999149,4.242,54.042,7.801,20.64,0.21
+XGBoost__S2_Optimized,XGBoost,S2_Optimized,18,1.1665,0.3779,0.998617,0.9215,0.3768,3.8847,4.4124,0.999137,6.286,185.396,12.326,49.3,1.42
+XGBoost__S1_Baseline,XGBoost,S1_Baseline,8,1.4341,0.3711,0.997954,0.9864,0.5006,4.5717,4.498,0.999011,2.629,0.0,12.086,46.78,0.254
+LightGBM__S1_Baseline,LightGBM,S1_Baseline,8,1.4,0.3604,0.998046,1.0676,0.5503,7.172,9.764,0.998842,0.446,0.0,16.076,44.96,0.186
+CatBoost__S1_Baseline,CatBoost,S1_Baseline,8,1.3685,0.3709,0.99813,1.0977,0.6205,8.1816,10.6555,0.998776,1.727,0.0,7.489,21.72,0.084
+MLP__S1_Baseline,MLP,S1_Baseline,8,1.6748,0.8397,0.996856,1.115,0.6097,6.9727,6.3212,0.998737,7.608,0.0,6.973,19.23,0.078
+Ridge__S2_Optimized,Ridge,S2_Optimized,18,5.0611,0.7806,0.974685,3.2841,2.3335,24.3994,22.338,0.989041,0.072,2.753,7.088,16.44,0.002
+Ridge__S1_Baseline,Ridge,S1_Baseline,8,9.1196,0.5631,0.919028,8.5033,6.6145,102.7135,76.7343,0.926532,0.065,0.0,6.771,15.62,0.002

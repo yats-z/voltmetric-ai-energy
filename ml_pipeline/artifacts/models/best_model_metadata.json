@@ -1,0 +1,148 @@
+{
+  "best_model": {
+    "model_id": "RandomForest__S1_Baseline",
+    "algorithm": "RandomForest",
+    "scenario": "S1_Baseline",
+    "feature_count_raw": 8,
+    "cv_rmse_mean": 1.2673,
+    "cv_rmse_std": 0.5178,
+    "cv_r2_mean": 0.998301,
+    "rmse": 0.6387,
+    "mae": 0.2434,
+    "mape_pct": 2.5729,
+    "smape_pct": 2.4197,
+    "r2": 0.999586,
+    "train_time_sec": 3.019,
+    "tune_time_sec": 0.0,
+    "inference_latency_single_ms": 77.387,
+    "inference_latency_batch_ms": 116.7,
+    "model_size_mb": 56.221,
+    "hyperparameters": {}
+  },
+  "uses_engineered_features": false,
+  "required_input_columns": [
+    "Lagging_Current_Reactive.Power_kVarh",
+    "Leading_Current_Reactive_Power_kVarh",
+    "Lagging_Current_Power_Factor",
+    "Leading_Current_Power_Factor",
+    "NSM",
+    "WeekStatus",
+    "Day_of_week",
+    "Load_Type"
+  ],
+  "model_feature_columns": [
+    "Lagging_Current_Reactive.Power_kVarh",
+    "Leading_Current_Reactive_Power_kVarh",
+    "Lagging_Current_Power_Factor",
+    "Leading_Current_Power_Factor",
+    "NSM",
+    "WeekStatus",
+    "Day_of_week",
+    "Load_Type"
+  ],
+  "leakage_audit": {
+    "leakage_checked": true,
+    "dropped_columns": [
+      "CO2(tCO2)"
+    ],
+    "pearson_r_co2_vs_usage": 0.98818,
+    "empirical_co2_per_kwh_ols_ton": 0.000421,
+    "empirical_co2_per_kwh_mean_ton": 0.000462,
+    "empirical_co2_per_kwh_median_ton": 0.000461,
+    "justification": "CO2(tCO2) exhibits near-perfect linear correlation (r = 0.9882) with Usage_kWh because emissions are deterministically derived from energy consumption (~0.00046 tCO2/kWh, rounded to 2 decimals). Retaining it as an input predictor constitutes target leakage."
+  },
+  "train_rows": 28032,
+  "test_rows": 7008,
+  "shap_summary": {
+    "explainer_type": "TreeExplainer",
+    "samples_explained": 1000,
+    "base_value_kwh": 27.9286,
+    "global_feature_importance": [
+      {
+        "feature": "Lagging_Current_Reactive.Power_kVarh",
+        "mean_abs_shap": 27.1766,
+        "mean_signed_shap": -2.6363
+      },
+      {
+        "feature": "Lagging_Current_Power_Factor",
+        "mean_abs_shap": 8.4857,
+        "mean_signed_shap": -0.5952
+      },
+      {
+        "feature": "Leading_Current_Power_Factor",
+        "mean_abs_shap": 2.9097,
+        "mean_signed_shap": 0.6883
+      },
+      {
+        "feature": "Load_Type_Light_Load",
+        "mean_abs_shap": 2.3912,
+        "mean_signed_shap": 0.6003
+      },
+      {
+        "feature": "Leading_Current_Reactive_Power_kVarh",
+        "mean_abs_shap": 0.3842,
+        "mean_signed_shap": -0.0968
+      },
+      {
+        "feature": "NSM",
+        "mean_abs_shap": 0.0944,
+        "mean_signed_shap": 0.0816
+      },
+      {
+        "feature": "Load_Type_Medium_Load",
+        "mean_abs_shap": 0.0129,
+        "mean_signed_shap": 0.0101
+      },
+      {
+        "feature": "Day_of_week_Sunday",
+        "mean_abs_shap": 0.0112,
+        "mean_signed_shap": 0.0005
+      },
+      {
+        "feature": "Load_Type_Maximum_Load",
+        "mean_abs_shap": 0.0073,
+        "mean_signed_shap": 0.0041
+      },
+      {
+        "feature": "Day_of_week_Monday",
+        "mean_abs_shap": 0.0056,
+        "mean_signed_shap": 0.001
+      },
+      {
+        "feature": "Day_of_week_Saturday",
+        "mean_abs_shap": 0.0046,
+        "mean_signed_shap": -0.0015
+      },
+      {
+        "feature": "Day_of_week_Tuesday",
+        "mean_abs_shap": 0.0043,
+        "mean_signed_shap": -0.001
+      },
+      {
+        "feature": "Day_of_week_Thursday",
+        "mean_abs_shap": 0.0035,
+        "mean_signed_shap": -0.0006
+      },
+      {
+        "feature": "Day_of_week_Friday",
+        "mean_abs_shap": 0.0032,
+        "mean_signed_shap": -0.0004
+      },
+      {
+        "feature": "Day_of_week_Wednesday",
+        "mean_abs_shap": 0.0031,
+        "mean_signed_shap": 0.0006
+      },
+      {
+        "feature": "WeekStatus_Weekend",
+        "mean_abs_shap": 0.0026,
+        "mean_signed_shap": -0.0
+      },
+      {
+        "feature": "WeekStatus_Weekday",
+        "mean_abs_shap": 0.0022,
+        "mean_signed_shap": -0.0006
+      }
+    ]
+  }
+}
