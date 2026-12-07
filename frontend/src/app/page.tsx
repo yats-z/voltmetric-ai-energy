@@ -158,7 +158,7 @@ export default function HomePage() {
               Jalankan server backend terlebih dahulu dengan perintah:
             </p>
             <pre className="mt-3 rounded-lg bg-slate-900 p-3 text-left font-mono text-xs text-emerald-300 overflow-x-auto">
-              .\ml_pipeline\.venv\Scripts\uvicorn.exe backend.app.main:app --reload --port 8000
+              .\ml_pipeline\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
             </pre>
             <button
               type="button"

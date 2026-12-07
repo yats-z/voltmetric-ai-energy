@@ -1,5 +1,14 @@
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") || "http://127.0.0.1:8000";
+export function getApiBaseUrl(): string {
+  if (process.env.NEXT_PUBLIC_API_BASE_URL) {
+    return process.env.NEXT_PUBLIC_API_BASE_URL.replace(/\/$/, "");
+  }
+  if (typeof window !== "undefined" && window.location?.hostname) {
+    return `http://${window.location.hostname}:8000`;
+  }
+  return "http://127.0.0.1:8000";
+}
+
+export const API_BASE_URL = getApiBaseUrl();
 
 export type WeekStatus = "Weekday" | "Weekend";
 export type DayOfWeek =
@@ -246,7 +255,7 @@ export interface HealthPayload {
 }
 
 async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE_URL}${path}`, {
+  const res = await fetch(`${getApiBaseUrl()}${path}`, {
     ...init,
     cache: "no-store",
   });
@@ -296,8 +305,8 @@ export const api = {
       body: form,
     });
   },
-  sampleCsvUrl: () => `${API_BASE_URL}/api/v1/predict/sample-csv`,
-  assetUrl: (relativePath: string) => `${API_BASE_URL}${relativePath}`,
+  sampleCsvUrl: () => `${getApiBaseUrl()}/api/v1/predict/sample-csv`,
+  assetUrl: (relativePath: string) => `${getApiBaseUrl()}${relativePath}`,
 };
 
 export function formatIDR(value: number): string {

@@ -75,7 +75,7 @@ uv sync --python 3.14 --no-python-downloads
 ### 3. Menjalankan Aplikasi Web (Backend FastAPI + Frontend Next.js)
 **Terminal 1 — Backend FastAPI (`http://127.0.0.1:8000`, Swagger di `/docs`):**
 ```powershell
-.\ml_pipeline\.venv\Scripts\uvicorn.exe backend.app.main:app --reload --port 8000
+.\ml_pipeline\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
 **Terminal 2 — Frontend Next.js (`http://localhost:3000`):**
